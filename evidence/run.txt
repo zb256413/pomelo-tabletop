@@ -1,0 +1,56 @@
+柚汀  |  Pomelo.blend  |  ClawHunt #23351
+Windows x64 / Blender 4.5.18 LTS / Cycles CPU / 6 threads / factory startup / offline / auto-exec disabled
+工作目录为工程根目录。每组下方均为本次运行中以 PM 开头的原始 stdout 行。省略启动横幅、渲染进度和路径。五次调用的进程退出码均为 0。
+命令使用上级目录下预先建好的 temp 子目录。复现时也可用 task.md 中的平级新路径。
+
+$ blender -t 6 --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 7 --python tests/check.py
+PM VERSION 4.5.18 LTS SHA256 039adb222c6c355d1510304da670a08b25e9fc30c51d7b126337bcdf804fa53f
+PM SAVED PASS Gear 2 Service 0.0 angle 40.0 lit 2 offsets mm [0.0, 0.0, 0.0, 0.0]
+PM MOTION PASS 10 settings x 336 world transforms, 11 simple drivers, 7 gears, max element residual 0.000000477
+PM AIR PASS Gear 5 Service 0.75, envelope gaps mm [32.9, 24.5818, 38.9748, 31.0]
+PM SCALE PASS 34 volume marks, 64 printing contacts, max nominal residual 0.000139 mL
+PM FIT PASS blade surface clear of glass, grip core inside middle sleeve
+PM NATIVE PASS 336 objects, 330 modifiers, 27 materials, 13 collections, 0 external paths, 364 signatures
+PM FINISH
+
+$ blender -t 6 --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 7 --python tests/example.py -- --to ../temp/grader --faults
+PM COPY PASS stored and reopened Gear 5 Service 0.75
+PM FAULT REJECTED pointer static view passed, live control failed
+PM FAULT REJECTED lights static view passed, live control failed
+PM FAULT REJECTED service static view passed, live control failed
+PM SOURCE PASS original unchanged
+
+$ blender -t 6 --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 7 --python tests/check.py -- --candidate ../temp/grader/answer.blend --report ../temp/report.json
+PM VERSION 4.5.18 LTS SHA256 039adb222c6c355d1510304da670a08b25e9fc30c51d7b126337bcdf804fa53f
+PM SAVED PASS Gear 2 Service 0.0 angle 40.0 lit 2 offsets mm [0.0, 0.0, 0.0, 0.0]
+PM MOTION PASS 10 settings x 336 world transforms, 11 simple drivers, 7 gears, max element residual 0.000000477
+PM AIR PASS Gear 5 Service 0.75, envelope gaps mm [32.9, 24.5818, 38.9748, 31.0]
+PM SCALE PASS 34 volume marks, 64 printing contacts, max nominal residual 0.000139 mL
+PM FIT PASS blade surface clear of glass, grip core inside middle sleeve
+PM NATIVE PASS 336 objects, 330 modifiers, 27 materials, 13 collections, 0 external paths, 364 signatures
+PM SAVED PASS Gear 5 Service 0.75 angle -80.0 lit 5 offsets mm [45.0, 112.5, 165.0, 210.0]
+PM MOTION PASS 10 settings x 336 world transforms, 11 simple drivers, 7 gears, max element residual 0.000000477
+PM AIR PASS Gear 5 Service 0.75, envelope gaps mm [32.9, 24.5818, 38.9748, 31.0]
+PM SCALE PASS 34 volume marks, 64 printing contacts, max nominal residual 0.000139 mL
+PM FIT PASS blade surface clear of glass, grip core inside middle sleeve
+PM NATIVE PASS 336 objects, 330 modifiers, 27 materials, 13 collections, 0 external paths, 364 signatures
+PM ANSWER PASS normalized object, material and studio signatures match, state data matches
+PM FINISH
+
+$ blender -t 6 --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 7 --python tests/anchors.py
+PM PROJECTION PASS 34 marks and 4 assembly anchors
+PM DIAL PASS lamp centers fixed and index moves from [41.6794, 44.557] to [55.1685, 54.1179]
+PM BLADE PASS tip projections [[57.2636, 12.4219], [79.567, 40.8441]]
+PM PIXELS PASS dial pointer and 6 lamp RGB means [(248, 221, 191), (252, 218, 183), (251, 218, 183), (150, 46, 0), (146, 45, 0), (144, 44, 0), (140, 42, 0)]
+PM PIXELS PASS five pointer and 6 lamp RGB means [(247, 221, 190), (252, 218, 183), (251, 218, 183), (251, 218, 183), (251, 218, 183), (251, 218, 183), (140, 42, 0)]
+PM ARRAY PASS Lift | twin blades 2 to 1 to 2 vertices 754 377 754
+PM ARRAY PASS Sweep | twin blades 2 to 1 to 2 vertices 756 378 756
+PM ARRAY PASS Dial | grip flute 92 to 91 to 92 vertices 13984 13832 13984
+
+$ blender -t 6 --background --factory-startup --disable-autoexec --offline-mode --python-exit-code 7 --python tests/render.py -- --dest ../temp/publish
+PM RENDER 4.5.18 LTS Cycles CPU 72 samples cap 5 views
+PM IMAGE portrait 1680 2000 2 0.0 93ab5c53fd8d1f71a6b72840dc7cd62b6c11fc4d1382158718e5cc12b8c84301 3742271 298.56s
+PM IMAGE dial 2000 1228 2 0.0 69b7a6b1d29ed08b8c0db66bd84b4a313848041d3ce0478cd3fec8a0c5e559a1 3048743 183.00s
+PM IMAGE five 2000 1228 5 0.0 6e300198c1466e989aaf689405cb9da94ed12f87ee62cb198d4c81ebb3dc4145 3049105 212.01s
+PM IMAGE parts 1472 2116 5 0.75 e58cda1dc1005455f3fd3374d3f55484c52e99808b8df4b242045b7b7b95f5a9 3474550 276.50s
+PM IMAGE blade 1848 1428 5 1.0 0b9bfc145e9aaf0e05d2c417f2bd19d5e688e7fd6147be35361b906e0aa96bd6 3082258 212.48s

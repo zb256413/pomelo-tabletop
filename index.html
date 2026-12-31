@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>柚汀 · POMELO | 桌面料理机</title>
+<link rel="stylesheet" href="catalog.css">
+<script defer src="catalog.js"></script>
+</head>
+<body>
+<a class="skip" href="#compare">跳到档位对照</a>
+<header class="page">
+  <a class="brand" href="#start" aria-label="柚汀首页"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><circle r="16" cx="18" cy="18" fill="none"/><path d="M5 18h10m6 0h10M11.5 6.74l5 8.66m3 5.2 5 8.66m-13 0 5-8.66m3-5.2 5-8.66" fill="none"/></svg>POMELO</a>
+  <nav aria-label="页内导航"><a href="#compare">档位</a><a href="#assembly">拆解</a><a href="#cutter">刀组</a><a href="#bench">复核</a></nav>
+  <a class="source" href="Pomelo.blend" download>原生工程 <span aria-hidden="true">↓</span></a>
+</header>
+<main id="start">
+  <section class="page spread" aria-labelledby="title">
+    <div class="hero">
+      <div class="photo" id="mainPhoto">
+        <img src="media/portrait.png" width="1680" height="2000" alt="青绿烤漆机身、金色滚边、弧形握把和带刻度的透明杯。原工程二档合体。">
+        <span class="fig">01 / 05</span><a class="expand" href="media/portrait.png" aria-label="打开整机原图">↗</a>
+        <span class="callout" id="scaleFlag" hidden><output id="onCup">1,000 mL</output></span>
+      </div>
+      <div class="gauge" id="gauge">
+        <button type="button" id="scaleToggle" aria-pressed="false" aria-controls="scaleFlag">定位刻度</button>
+        <input id="volume" type="range" min="100" max="1750" step="50" value="1000" aria-label="定位杯身标注，单位毫升">
+        <output id="readout" for="volume">1,000 mL</output>
+      </div>
+      <p id="height" aria-live="polite">杯口较宽，加同样的量，越往上液面升得越少。拖动滑块查看 34 条标线。</p>
+    </div>
+    <div class="intro">
+      <div class="eyeline">厨房器具 <i></i> 参考工程 14338</div>
+      <h1 id="title">柚汀<span>桌面料理机</span></h1>
+      <p class="lead">旋钮每走一档，指针转过 40°，下方的琥珀灯多亮一盏。转到五档后，指针指向右侧，只剩最后一盏灯熄着。</p>
+      <div id="compare">
+        <div class="sectionline"><h2>同机位对照</h2><span>02 — 03 / 05</span></div>
+        <div class="photo" id="wipe">
+          <img id="after" src="media/five.png" width="2000" height="1228" alt="调到五档，指针朝右，五盏灯亮起。">
+          <img id="before" src="media/dial.png" width="2000" height="1228" alt="二档时的同机位近照，指针朝左上，两盏灯亮起。">
+          <div id="split" aria-hidden="true"><b>‹ ›</b></div>
+          <input id="reveal" type="range" min="0" max="100" value="49" aria-label="左右拖动比较二档和五档">
+        </div>
+        <div class="actions">
+          <button type="button" data-at="100" aria-pressed="false">二档</button>
+          <button type="button" data-at="49" aria-pressed="true">分屏</button>
+          <button type="button" data-at="0" aria-pressed="false">五档</button>
+          <a href="media/dial.png">二档原图 ↗</a><a href="media/five.png">五档原图 ↗</a>
+        </div>
+        <p id="note" aria-live="polite">拖动分界线。左图二档，右图五档，两张原图的刀组和杯盖都已装好。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="assembly" aria-labelledby="serviceTitle">
+    <div class="page spread">
+      <div class="details">
+        <div class="eyeline">拆件图 <i></i> GEAR 5 &nbsp; / &nbsp; SERVICE 0.75</div>
+        <h2 id="serviceTitle">沿同一根轴拆开</h2>
+        <p>电机座留在台面。四组部件沿主轴上移，握把和刻度跟着杯身走。点部件名称或图中编号，可查看相对合体状态的位移。</p>
+        <div class="colhead"><span>部件</span><span>上移距离 / mm</span></div>
+        <div class="parts" role="group" aria-label="选择拆解组件">
+          <button data-item="3" aria-pressed="false"><b>04</b><span>量杯塞</span><strong>210</strong></button>
+          <button data-item="2" aria-pressed="false"><b>03</b><span>密封盖</span><strong>165</strong></button>
+          <button data-item="1" aria-pressed="true"><b>02</b><span>杯身与握把</span><strong>112.5</strong></button>
+          <button data-item="0" aria-pressed="false"><b>01</b><span>刀座总成</span><strong>45</strong></button>
+        </div>
+        <div id="reading" aria-live="polite">
+          <code id="node">Vessel  |  Lift</code>
+          <p id="detail">杯身、握把和刻度共用一个父级。下缘到刀尖在竖直方向相隔约 24.58 mm。</p>
+        </div>
+      </div>
+      <div class="service">
+        <div class="photo" id="tower">
+          <img src="media/parts.png" width="1472" height="2116" alt="从下到上依次为固定机座、刀组、带握把的玻璃杯、密封盖和量杯塞。">
+          <span class="fig">04 / 05</span><a class="expand" href="media/parts.png" aria-label="打开拆解原图">↗</a>
+          <button class="pin" data-item="3" aria-pressed="false" aria-label="量杯塞">04</button>
+          <button class="pin" data-item="2" aria-pressed="false" aria-label="密封盖">03</button>
+          <button class="pin" data-item="1" aria-pressed="true" aria-label="杯身与握把">02</button>
+          <button class="pin" data-item="0" aria-pressed="false" aria-label="刀座总成">01</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cutter" class="page spread" aria-labelledby="bladeTitle">
+    <div class="photo">
+      <img src="media/blade.png" width="1848" height="1428" alt="完全拉开四组部件后，从斜上方看到刀座、主轴、低位横扫刃与高位翘刃。">
+      <span class="fig">05 / 05</span><a class="expand" href="media/blade.png" aria-label="打开刀组原图">↗</a>
+    </div>
+    <div class="cut">
+      <div class="eyeline">刀座特写 <i></i> GEAR 5 &nbsp; / &nbsp; SERVICE 1</div>
+      <h2 id="bladeTitle">两道刃，四片刀</h2>
+      <p class="lead">下层扫过杯底，上层向上挑起。每一层都从单片刀刃开始，保留厚度、倒角和环形阵列。编辑一片，另一片随之改变。</p>
+      <dl>
+        <div><dt>上层</dt><dd>Lift | twin blades</dd></div>
+        <div><dt>下层</dt><dd>Sweep | twin blades</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="bench" class="page bench" aria-labelledby="benchTitle">
+    <div>
+      <div class="eyeline">原生复核 <i></i> BLENDER 4.5.18 LTS</div>
+      <h2 id="benchTitle">在工程里试一次</h2>
+    </div>
+    <ol>
+      <li>打开工程副本，选中 <code>POMELO  |  Controls</code>，找到物体属性里的自定义属性。</li>
+      <li>把 <code>Gear</code> 从 2 改为 5，将 <code>Service</code> 设为 0.75。选择 <code>03 | Assembly</code> 为场景相机，可用渲染预览查看拆件图。</li>
+      <li>还原活动相机 <code>01 | Portrait</code>，另存新文件。使用配套验收题的检查命令，可以找出只摆了位置、没有保留联动的副本。</li>
+    </ol>
+  </section>
+</main>
+<footer class="page">
+  <span>柚汀 · 器物研究</span>
+  <div><a href="README.md">工程说明</a><a href="task.md">验收题</a><a href="evidence/run.txt">运行记录</a><a href="rights.md">来源与授权</a></div>
+</footer>
+</body>
+</html>
